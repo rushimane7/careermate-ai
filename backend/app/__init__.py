@@ -7,7 +7,17 @@ load_dotenv()
 
 def create_app():
     app = Flask(__name__)
-    CORS(app, resources={r"/api/*": {"origins": "*", "allow_headers": ["Content-Type", "Authorization"]}})
+
+    frontend_url = os.getenv("FRONTEND_URL")
+    CORS(
+        app,
+        resources={
+            r"/api/*": {
+                "origins": [frontend_url] if frontend_url else "*",
+                "allow_headers": ["Content-Type", "Authorization"]
+            }
+        }
+    )
 
     app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
     app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024

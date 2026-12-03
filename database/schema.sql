@@ -3,9 +3,7 @@
 -- Database: careermate_ai
 -- ============================================================
 
-CREATE DATABASE IF NOT EXISTS careermate_ai
-  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE careermate_ai;
+
 
 -- 1. USERS
 CREATE TABLE IF NOT EXISTS users (

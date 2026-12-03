@@ -6,3 +6,4 @@ requests
 Werkzeug
 PyJWT
 PyPDF2
+gunicorn
