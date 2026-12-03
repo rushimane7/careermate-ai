@@ -33,6 +33,7 @@ export default function Sidebar({ isOpen, isMobile, closeSidebar }) {
         zIndex: 1050,
         top: 0,
         left: 0,
+        transform: 'translateX(0)',
         overflowY: 'auto',
         boxShadow: isMobile ? '4px 0 15px rgba(0,0,0,0.15)' : 'none',
       }}
