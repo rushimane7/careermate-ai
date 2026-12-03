@@ -53,7 +53,7 @@ def get_all_jobs():
         else:
             cursor.execute("SELECT * FROM jobs")
 
-        jobs = cursor.fetchall()
+        jobs = list(cursor.fetchall())
         conn.close()
 
         # मॅच स्कोअर काढा
