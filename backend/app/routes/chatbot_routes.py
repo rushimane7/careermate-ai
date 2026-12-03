@@ -77,9 +77,9 @@ def send_message():
         if user_message and len(user_message) > 5:
             cursor.execute("UPDATE chatbot_sessions SET title = %s WHERE id = %s AND title = 'New Chat'", (user_message[:30] + "...", session_id))
 
-        # आधीचे 10 मॅसेज (Context साठी)
-        cursor.execute("SELECT sender, message FROM chatbot_messages WHERE session_id = %s ORDER BY created_at ASC LIMIT 10", (session_id,))
-        history = cursor.fetchall()
+        # शेवटचे 10 ताजे मॅसेज घ्या (नवीन प्रश्न नेहमी AI ला जाण्यासाठी)
+        cursor.execute("SELECT id, sender, message FROM chatbot_messages WHERE session_id = %s ORDER BY id DESC LIMIT 10", (session_id,))
+        history = list(reversed(cursor.fetchall()))
 
         # युजरचा शेवटचा इंटरव्ह्यू डेटा घ्या
         cursor.execute("""
@@ -117,7 +117,7 @@ def send_message():
             url="https://openrouter.ai/api/v1/chat/completions",
             headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
             data=json.dumps({
-                "model": os.getenv('OPENROUTER_MODEL', 'mistralai/mistral-7b-instruct:free'),
+                "model": os.getenv('OPENROUTER_MODEL', 'openrouter/free'),
                 "messages": messages,
                 "max_tokens": 1000
             }),
@@ -155,7 +155,7 @@ def get_messages(session_id):
         if not cursor.fetchone():
             return jsonify({"error": "Access Denied"}), 403
 
-        cursor.execute("SELECT sender, message, created_at FROM chatbot_messages WHERE session_id = %s ORDER BY created_at ASC", (session_id,))
+        cursor.execute("SELECT sender, message, created_at FROM chatbot_messages WHERE session_id = %s ORDER BY id ASC", (session_id,))
         messages = cursor.fetchall()
         conn.close()
         return jsonify(messages), 200
@@ -171,6 +171,12 @@ def delete_session(session_id):
     try:
         conn = get_db_connection()
         cursor = conn.cursor()
+        cursor.execute("SELECT id FROM chatbot_sessions WHERE id = %s AND user_id = %s", (session_id, user_id))
+        if not cursor.fetchone():
+            conn.close()
+            return jsonify({"error": "Access Denied"}), 403
+
+        cursor.execute("DELETE FROM chatbot_messages WHERE session_id = %s", (session_id,))
         cursor.execute("DELETE FROM chatbot_sessions WHERE id = %s AND user_id = %s", (session_id, user_id))
         conn.commit()
         conn.close()
