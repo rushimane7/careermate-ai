@@ -1,0 +1,6 @@
+FROM python:3.9-slim
+WORKDIR /app
+# सुरक्षिततेसाठी एक नॉन-रूट युजर तयार करा
+RUN useradd -m sandboxuser
+USER sandboxuser
+CMD ["python", "main.py"]

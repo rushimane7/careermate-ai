@@ -1,0 +1,19 @@
+# Environment variables (गुप्त गोष्टी)
+.env
+.env.local
+backend/.env
+frontend/.env
+
+# Python
+backend/venv/
+__pycache__/
+*.pyc
+
+# Node.js
+node_modules/
+frontend/node_modules/
+dist/
+build/
+
+# Uploads
+backend/uploads/

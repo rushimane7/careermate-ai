@@ -1,0 +1,8 @@
+Flask
+Flask-Cors
+PyMySQL
+python-dotenv
+requests
+Werkzeug
+PyJWT
+PyPDF2
