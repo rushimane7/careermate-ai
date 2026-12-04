@@ -60,22 +60,40 @@ def login():
     try:
         conn = get_db_connection()
         cursor = conn.cursor()
-        cursor.execute("SELECT * FROM users WHERE email = %s", (email,))
+
+        # ✅ तुमच्या स्कीम्यानुसार JOIN क्वेरी
+        query = """
+            SELECT u.id, u.name, u.email, u.password_hash, u.created_at, p.phone
+            FROM users u
+            LEFT JOIN user_profiles p ON u.id = p.user_id
+            WHERE u.email = %s
+        """
+        cursor.execute(query, (email,))
         user = cursor.fetchone()
         conn.close()
 
         if not user or not check_password_hash(user['password_hash'], password):
             return jsonify({"error": "Invalid email or password"}), 401
 
+        # तारीख ISO फॉर्मेटमध्ये बदलणे (जेणेकरून फ्रंटएंडवर सहज वाचता येईल)
+        created_at = user['created_at'].isoformat() if user['created_at'] else None
+
         token = jwt.encode({
             'user_id': user['id'],
             'exp': datetime.datetime.utcnow() + datetime.timedelta(days=7)
         }, os.getenv('JWT_SECRET'), algorithm="HS256")
 
+        # ✅ फ्रंटएंडला phone आणि created_at पाठवणे
         return jsonify({
             "message": "Login successful",
             "token": token,
-            "user": {"id": user['id'], "name": user['name'], "email": user['email']}
+            "user": {
+                "id": user['id'],
+                "name": user['name'],
+                "email": user['email'],
+                "phone": user['phone'] if user['phone'] else "",
+                "created_at": created_at
+            }
         }), 200
 
     except Exception as e:

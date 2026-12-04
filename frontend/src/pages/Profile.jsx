@@ -33,38 +33,55 @@ export default function Profile() {
     }
   };
 
-  // जर युजर नसेल तर
+  // Joined Date ची माहिती मिळवणे
+  // बॅकएंडमधून आलेली तारीख (created_at) किंवा आजची तारीख दाखवणे
+  const joinedDate = user?.created_at
+    ? new Date(user.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+    : (user?.joined_at ? new Date(user.joined_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recent');
+
   if (!user) {
     return <div className="text-center p-5">Loading...</div>;
   }
 
   return (
-    // बाकीच्या पेजेससारखा बॅकग्राउंड आणि स्टाईल
-    <div className="container-fluid py-4" style={{ backgroundColor: '#f6f7fb', minHeight: 'calc(100vh - 70px)' }}>
+    <div className="container-fluid py-4" style={{ backgroundColor: '#f4f6fc', minHeight: 'calc(100vh - 70px)' }}>
 
-      <div className="card shadow-sm border-0 mx-auto" style={{ borderRadius: '12px', maxWidth: '750px' }}>
+      <div className="card shadow-lg border-0 mx-auto" style={{ borderRadius: '16px', maxWidth: '750px', overflow: 'hidden' }}>
 
-        {/* Card Header with Close Button */}
-        <div className="card-header bg-white border-bottom-0 pt-4 px-4 pb-0 d-flex justify-content-between align-items-center">
-          <h5 className="mb-0 fw-bold" style={{ color: '#252744' }}>My Profile</h5>
+        {/* खूप छान Gradient Header */}
+        <div
+          className="card-header border-0 p-4 d-flex justify-content-between align-items-center"
+          style={{
+            background: 'linear-gradient(135deg, #5a52ad 0%, #7b73e0 100%)',
+            color: 'white'
+          }}
+        >
+          <h5 className="mb-0 fw-bold">My Profile</h5>
           <button
-            className="btn btn-light rounded-circle p-2"
-            onClick={() => navigate(-1)} // मागील पेजवर परत जाण्यासाठी
+            className="btn btn-light rounded-circle p-2 shadow-sm"
+            onClick={() => navigate(-1)}
             title="Close"
+            style={{ width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           >
-            <X size={18} />
+            <X size={18} className="text-dark" />
           </button>
         </div>
 
-        <div className="card-body p-4">
+        <div className="card-body p-4 bg-white">
 
-          {/* Top Section: Avatar & Basic Info */}
+          {/* Top Section: Avatar & Info */}
           <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
             <div className="d-flex align-items-center gap-3">
-              {/* इथे रंग बदलला आहे (teal ऐवजी primary blue) */}
+              {/* Gradient Avatar */}
               <div
-                className="bg-primary text-white rounded-circle d-flex justify-content-center align-items-center shadow-sm"
-                style={{ width: '80px', height: '80px', fontSize: '32px', fontWeight: 'bold' }}
+                className="text-white rounded-circle d-flex justify-content-center align-items-center shadow"
+                style={{
+                  width: '80px',
+                  height: '80px',
+                  fontSize: '32px',
+                  fontWeight: 'bold',
+                  background: 'linear-gradient(135deg, #38bdf8 0%, #2563eb 100%)'
+                }}
               >
                 {user?.name?.charAt(0).toUpperCase()}
               </div>
@@ -75,15 +92,20 @@ export default function Profile() {
             </div>
 
             {!isEditing ? (
-              <Button variant="outline-primary" size="sm" onClick={() => setIsEditing(true)} className="d-flex align-items-center gap-2 px-3 py-2">
+              <Button
+                variant="outline-primary"
+                size="sm"
+                onClick={() => setIsEditing(true)}
+                className="d-flex align-items-center gap-2 px-3 py-2 rounded-pill fw-semibold"
+              >
                 <Edit2 size={16} /> Edit Profile
               </Button>
             ) : (
               <div className="d-flex gap-2">
-                <Button variant="success" size="sm" onClick={handleSave} className="d-flex align-items-center gap-2 px-3">
+                <Button variant="success" size="sm" onClick={handleSave} className="d-flex align-items-center gap-2 px-3 rounded-pill">
                   <Save size={16} /> Save
                 </Button>
-                <Button variant="light" size="sm" onClick={() => setIsEditing(false)} className="d-flex align-items-center gap-2 px-3">
+                <Button variant="light" size="sm" onClick={() => setIsEditing(false)} className="d-flex align-items-center gap-2 px-3 rounded-pill border">
                   <X size={16} /> Cancel
                 </Button>
               </div>
@@ -92,54 +114,52 @@ export default function Profile() {
 
           <hr className="my-4 text-muted" />
 
-          {/* Info Section */}
+          {/* Info Section with colored icons */}
           {!isEditing ? (
             <div className="row g-4">
               <div className="col-md-6 d-flex align-items-start gap-3">
-                <div className="bg-light p-2 rounded-circle text-primary">
+                <div className="p-2 rounded-circle" style={{ backgroundColor: '#e0e7ff', color: '#4f46e5' }}>
                   <User size={20} />
                 </div>
                 <div>
-                  <small className="text-muted d-block mb-1">Full Name</small>
-                  <span className="fw-semibold text-dark">{user?.name || 'N/A'}</span>
+                  <small className="text-muted d-block mb-1 fw-semibold">Full Name</small>
+                  <span className="fw-bold text-dark">{user?.name || 'N/A'}</span>
                 </div>
               </div>
 
               <div className="col-md-6 d-flex align-items-start gap-3">
-                <div className="bg-light p-2 rounded-circle text-primary">
+                <div className="p-2 rounded-circle" style={{ backgroundColor: '#fce7f3', color: '#db2777' }}>
                   <Mail size={20} />
                 </div>
                 <div>
-                  <small className="text-muted d-block mb-1">Email Address</small>
-                  <span className="fw-semibold text-dark">{user?.email || 'N/A'}</span>
+                  <small className="text-muted d-block mb-1 fw-semibold">Email Address</small>
+                  <span className="fw-bold text-dark">{user?.email || 'N/A'}</span>
                 </div>
               </div>
 
               <div className="col-md-6 d-flex align-items-start gap-3">
-                <div className="bg-light p-2 rounded-circle text-primary">
+                <div className="p-2 rounded-circle" style={{ backgroundColor: '#dcfce7', color: '#16a34a' }}>
                   <Phone size={20} />
                 </div>
                 <div>
-                  <small className="text-muted d-block mb-1">Phone Number</small>
-                  <span className="fw-semibold text-dark">{user?.phone || 'Not added'}</span>
+                  <small className="text-muted d-block mb-1 fw-semibold">Phone Number</small>
+                  <span className="fw-bold text-dark">{user?.phone || 'Not added'}</span>
                 </div>
               </div>
 
               <div className="col-md-6 d-flex align-items-start gap-3">
-                <div className="bg-light p-2 rounded-circle text-primary">
+                <div className="p-2 rounded-circle" style={{ backgroundColor: '#fef3c7', color: '#d97706' }}>
                   <Calendar size={20} />
                 </div>
                 <div>
-                  <small className="text-muted d-block mb-1">Joined Date</small>
-                  <span className="fw-semibold text-dark">
-                    {user?.created_at ? new Date(user.created_at).toLocaleDateString() : 'N/A'}
-                  </span>
+                  <small className="text-muted d-block mb-1 fw-semibold">Joined Date</small>
+                  <span className="fw-bold text-dark">{joinedDate}</span>
                 </div>
               </div>
             </div>
           ) : (
             /* Edit Form */
-            <Form className="px-md-4">
+            <Form className="px-md-2">
               <Form.Group className="mb-3">
                 <Form.Label className="fw-semibold text-muted" style={{ fontSize: '13px' }}>Full Name</Form.Label>
                 <Form.Control
@@ -148,7 +168,7 @@ export default function Profile() {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Enter your name"
-                  className="bg-light border-0 py-2"
+                  className="bg-light border-0 py-2 shadow-none"
                 />
               </Form.Group>
               <Form.Group className="mb-3">
@@ -160,7 +180,7 @@ export default function Profile() {
                   onChange={handleChange}
                   placeholder="Enter your email"
                   disabled
-                  className="bg-light border-0 py-2"
+                  className="bg-light border-0 py-2 shadow-none"
                 />
               </Form.Group>
               <Form.Group className="mb-3">
@@ -171,7 +191,7 @@ export default function Profile() {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="Enter your phone number"
-                  className="bg-light border-0 py-2"
+                  className="bg-light border-0 py-2 shadow-none"
                 />
               </Form.Group>
             </Form>
@@ -180,12 +200,15 @@ export default function Profile() {
           <hr className="my-4 text-muted" />
 
           {/* Logout Section */}
-          <div className="d-flex justify-content-between align-items-center bg-light p-3 rounded" style={{ border: '1px solid #e9ecef' }}>
+          <div
+            className="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 p-3 rounded"
+            style={{ backgroundColor: '#fff1f2', border: '1px solid #fecdd3' }}
+          >
             <div>
               <h6 className="mb-1 fw-bold text-dark">Account Actions</h6>
               <small className="text-muted">Log out from your account on this device.</small>
             </div>
-            <Button variant="danger" size="sm" onClick={handleLogout} className="d-flex align-items-center gap-2 px-3 py-2">
+            <Button variant="danger" size="sm" onClick={handleLogout} className="d-flex align-items-center gap-2 px-4 py-2 rounded-pill fw-semibold">
               <LogOut size={16} /> Logout
             </Button>
           </div>
