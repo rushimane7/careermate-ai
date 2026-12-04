@@ -33,7 +33,7 @@ export default function Login() {
       <Link to="/" className="auth-back-button"><ArrowLeft size={18} /><span>Back to Home</span></Link>
       <Container>
         <div className="auth-shell">
-          <div className="auth-brand-panel">
+          <div className="auth-brand-panel d-none d-md-flex">
             <Link className="auth-brand" to="/"><span className="brand-mark"><Sparkles size={20} /></span><span>CareerMate <strong>AI</strong></span></Link>
             <div className="auth-message">
               <span className="auth-kicker"><ShieldCheck size={16} /> Secure career workspace</span>
@@ -64,14 +64,7 @@ export default function Login() {
                       onChange={(e) => setPassword(e.target.value)}
                       required
                     />
-                    <Button
-                      type="button"
-                      variant="outline-secondary"
-                      className="auth-password-toggle"
-                      aria-label={showPassword ? 'Hide password' : 'Show password'}
-                      aria-pressed={showPassword}
-                      onClick={() => setShowPassword((visible) => !visible)}
-                    >
+                    <Button type="button" variant="outline-secondary" className="auth-password-toggle" onClick={() => setShowPassword(!showPassword)}>
                       {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                     </Button>
                   </InputGroup>

@@ -50,7 +50,7 @@ export default function LandingPage() {
                   <div><strong>10,000+ learners</strong><small>growing every day</small></div>
                 </div>
               </Col>
-              <Col lg={6} className="hero-preview-col">
+              <Col lg={6} className="hero-preview-col mt-4 mt-lg-0">
                 <div className="preview-glow" />
                 <Card className="career-preview">
                   <div className="preview-bar"><span /><span /><span /><small>CareerMate Dashboard</small></div>
@@ -78,7 +78,7 @@ export default function LandingPage() {
             <Row className="g-4">
               {features.map((feature) => (
                 <Col md={6} lg={3} key={feature.title}>
-                  <Card className="feature-card">
+                  <Card className="feature-card h-100">
                     <div className={`feature-icon ${feature.tone}`}>{feature.icon}</div>
                     <h3>{feature.title}</h3>
                     <p>{feature.desc}</p>
@@ -105,7 +105,7 @@ export default function LandingPage() {
               ].map((step, index) => (
                 <div className="step-card" key={step[0]}>
                   <div className="step-number">{step[0]}</div>
-                  {index < 2 && <div className="step-line" />}
+                  {index < 2 && <div className="step-line d-none d-md-block" />}
                   <h3>{step[1]}</h3>
                   <p>{step[2]}</p>
                 </div>
@@ -143,7 +143,7 @@ export default function LandingPage() {
             <Row className="g-4">
               {testimonials.map((person) => (
                 <Col md={4} key={person.name}>
-                  <Card className="testimonial-card">
+                  <Card className="testimonial-card h-100">
                     <div className="testimonial-stars">{[1,2,3,4,5].map((star) => <Star key={star} size={17} fill="currentColor" />)}</div>
                     <p>"CareerMate AI completely transformed my job search. It gave me clear feedback and the confidence to perform better."</p>
                     <div className="testimonial-person"><span>{person.initial}</span><div><strong>{person.name}</strong><small>{person.role}</small></div><CheckCircle2 size={18} /></div>

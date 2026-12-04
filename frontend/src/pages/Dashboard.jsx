@@ -54,7 +54,7 @@ export default function Dashboard() {
           ['Profile completion', `${profileCompletion}%`, scoreTone(profileCompletion), profileCompletion >= 100 ? 'Complete' : 'Incomplete'],
           ['Interview practice', 'Start', 'action'],
         ].map(([label, value, tone, scoreLabel]) => (
-          <Col sm={6} xl={3} key={label}>
+          <Col xs={12} sm={6} xl={3} key={label}>
             <Card
               as={tone === 'action' ? 'button' : 'div'}
               type={tone === 'action' ? 'button' : undefined}
@@ -73,8 +73,8 @@ export default function Dashboard() {
         ))}
       </Row>
 
-      <Row className="g-3 app-dashboard-lower">
-        <Col lg={7}>
+      <Row className="g-3 app-dashboard-lower mt-1">
+        <Col xs={12} lg={7}>
           <Card className="app-panel recent-activity-panel">
             <Card.Body>
               <h2>Recent activity</h2>
@@ -95,7 +95,7 @@ export default function Dashboard() {
             </Card.Body>
           </Card>
         </Col>
-        <Col lg={5}>
+        <Col xs={12} lg={5}>
           <Card className="app-panel ats-breakdown-panel">
             <Card.Body>
               <h2>ATS breakdown</h2>

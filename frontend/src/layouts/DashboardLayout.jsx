@@ -11,11 +11,7 @@ export default function DashboardLayout() {
     const handleResize = () => {
       const mobile = window.innerWidth <= 768;
       setIsMobile(mobile);
-      if (!mobile) {
-        setSidebarOpen(true);
-      } else {
-        setSidebarOpen(false);
-      }
+      setSidebarOpen(!mobile);
     };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
@@ -23,16 +19,11 @@ export default function DashboardLayout() {
 
   return (
     <div className="d-flex dashboard-shell" style={{ minHeight: '100vh', background: '#f4f7fb' }}>
-      {/* Mobile Backdrop Overlay */}
+      {/* मोबाईलवर बॅकग्राउंड ओव्हरले */}
       {isMobile && sidebarOpen && (
         <div
           onClick={() => setSidebarOpen(false)}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            backgroundColor: 'rgba(0, 0, 0, 0.45)',
-            zIndex: 1040,
-          }}
+          style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.45)', zIndex: 1040 }}
         />
       )}
 
@@ -45,7 +36,7 @@ export default function DashboardLayout() {
       <div
         className="flex-grow-1 d-flex flex-column dashboard-main"
         style={{
-          marginLeft: isMobile ? '0px' : sidebarOpen ? '210px' : '68px',
+          marginLeft: isMobile ? '0px' : sidebarOpen ? '240px' : '80px',
           transition: 'margin-left 0.3s',
           width: '100%',
         }}

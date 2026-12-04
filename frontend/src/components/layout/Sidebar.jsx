@@ -18,7 +18,6 @@ export default function Sidebar({ isOpen, isMobile, closeSidebar }) {
     { path: '/app/chatbot', name: 'AI Chatbot', icon: <MessageCircle size={20} /> },
   ];
 
-  // Mobile var band aslyas render karu naka
   if (isMobile && !isOpen) {
     return null;
   }
@@ -27,13 +26,12 @@ export default function Sidebar({ isOpen, isMobile, closeSidebar }) {
     <div
       className="d-flex flex-column bg-white border-end position-fixed h-100"
       style={{
-        width: isMobile ? '235px' : isOpen ? '210px' : '68px',
+        width: isMobile ? '250px' : isOpen ? '240px' : '80px',
         padding: isOpen ? '18px 14px' : '18px 10px',
         transition: 'all 0.3s ease',
         zIndex: 1050,
         top: 0,
         left: 0,
-        transform: 'translateX(0)',
         overflowY: 'auto',
         boxShadow: isMobile ? '4px 0 15px rgba(0,0,0,0.15)' : 'none',
       }}
@@ -46,11 +44,7 @@ export default function Sidebar({ isOpen, isMobile, closeSidebar }) {
           {isOpen ? 'CareerMate AI' : ''}
         </h3>
         {isMobile && (
-          <button
-            onClick={closeSidebar}
-            className="btn btn-sm btn-light rounded-circle p-1"
-            aria-label="Close menu"
-          >
+          <button onClick={closeSidebar} className="btn btn-sm btn-light rounded-circle p-1">
             <X size={20} />
           </button>
         )}
@@ -81,10 +75,7 @@ export default function Sidebar({ isOpen, isMobile, closeSidebar }) {
             <strong className="text-truncate d-block">{user?.name}</strong>
           </div>
         )}
-        <button
-          onClick={logout}
-          className="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2 p-2"
-        >
+        <button onClick={logout} className="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2 p-2">
           <LogOut size={18} /> {isOpen && 'Logout'}
         </button>
       </div>
