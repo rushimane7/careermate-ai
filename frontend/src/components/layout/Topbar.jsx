@@ -24,7 +24,7 @@ export default function Topbar({ toggleSidebar }) {
         <div
           className="d-flex align-items-center gap-2"
           style={{ cursor: 'pointer' }}
-          onClick={() => navigate('/profile')}
+          onClick={() => navigate('/app/profile')} // ✅ इथे '/app/profile' असे बदलले आहे
         >
           <div className="bg-primary text-white rounded-circle d-flex justify-content-center align-items-center" style={{ width: '40px', height: '40px', fontWeight: 'bold' }}>
             {user?.name?.charAt(0).toUpperCase()}
