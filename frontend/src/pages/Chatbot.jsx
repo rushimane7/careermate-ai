@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { createSession, getSessions, sendMessage, getMessages, deleteSession } from '../services/chatbot.service';
 import { Button, Spinner, Form } from 'react-bootstrap';
-import { Send, Plus, MessageSquare, Trash2, Menu, Bot, User } from 'lucide-react';
+import { Send, Plus, MessageSquare, Trash2, Menu, Bot, User, X } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 
 export default function Chatbot() {
@@ -10,9 +10,20 @@ export default function Chatbot() {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false); // मोबाईलवर सुरुवातीला बंद
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
   const messagesEndRef = useRef(null);
-  const activeTitle = sessions.find(session => session.id === activeSession || session.session_id === activeSession)?.title;
+
+  // स्क्रीन साईझ बदलल्यावर साईडबार ॲडजस्ट करा
+  useEffect(() => {
+    const handleResize = () => {
+      const mobile = window.innerWidth <= 768;
+      setIsMobile(mobile);
+      if (!mobile) setSidebarOpen(true);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   useEffect(() => { fetchSessions(); }, []);
   useEffect(() => { messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages]);
@@ -31,6 +42,7 @@ export default function Chatbot() {
       setSessions([data, ...sessions]);
       setActiveSession(data.session_id);
       setMessages([]);
+      if (isMobile) setSidebarOpen(false); // मोबाईलवर नवीन चॅट केल्यावर साईडबार बंद करा
     } catch (err) { alert('Failed to create chat'); }
   };
 
@@ -39,6 +51,7 @@ export default function Chatbot() {
     try {
       const msgs = await getMessages(id);
       setMessages(msgs);
+      if (isMobile) setSidebarOpen(false); // सेशन निवडल्यावर साईडबार बंद करा
     } catch (err) { console.error(err); }
   };
 
@@ -75,21 +88,47 @@ export default function Chatbot() {
   };
 
   return (
-    <div className="career-chat-page d-flex">
+    <div className="d-flex" style={{ height: 'calc(100vh - 80px)', background: '#fff', borderRadius: '15px', overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', position: 'relative' }}>
+
+      {/* मोबाईलवर साईडबार ओव्हरले */}
+      {isMobile && sidebarOpen && (
+        <div
+          onClick={() => setSidebarOpen(false)}
+          style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.45)', zIndex: 1040 }}
+        />
+      )}
 
       {/* Sidebar */}
-      <div className={`bg-light border-end d-flex flex-column ${sidebarOpen ? 'd-block' : 'd-none d-md-block'}`} style={{ width: '280px', minWidth: '280px' }}>
-        <div className="p-3">
-          <Button variant="outline-primary" className="chat-new-button w-100 d-flex align-items-center justify-content-center gap-2 mb-3" onClick={handleNewChat}>
+      <div
+        className={`bg-light border-end d-flex flex-column ${sidebarOpen ? 'd-flex' : 'd-none'}`}
+        style={{
+          width: isMobile ? '280px' : '260px',
+          minWidth: isMobile ? '280px' : '260px',
+          position: isMobile ? 'fixed' : 'relative',
+          height: '100%',
+          zIndex: 1050,
+          top: 0,
+          left: 0,
+          transform: isMobile && !sidebarOpen ? 'translateX(-100%)' : 'translateX(0)',
+          transition: 'transform 0.3s ease'
+        }}
+      >
+        <div className="p-3 d-flex justify-content-between align-items-center">
+          <Button variant="outline-primary" className="w-100 d-flex align-items-center justify-content-center gap-2 me-2" onClick={handleNewChat}>
             <Plus size={18} /> New Chat
           </Button>
+          {isMobile && (
+            <button className="btn btn-light rounded-circle p-1" onClick={() => setSidebarOpen(false)}>
+              <X size={20} />
+            </button>
+          )}
         </div>
         <div className="flex-grow-1 overflow-auto px-2">
           {sessions.map(s => (
             <div
               key={s.id} onClick={() => handleSelectSession(s.id)}
-              className={`d-flex justify-content-between align-items-center p-2 mb-1 rounded cursor-pointer ${activeSession === s.id ? 'bg-primary text-white' : 'hover-bg-light text-dark'}`}
-              style={{ cursor: 'pointer', fontSize: '14px' }}
+              className={`d-flex justify-content-between align-items-center p-2 mb-1 rounded cursor-pointer ${activeSession === s.id ? 'bg-primary text-white' : 'text-dark'}`}
+              style={{ cursor: 'pointer', fontSize: '14px', backgroundColor: activeSession === s.id ? '' : '#f8f9fa' }}
             >
               <div className="d-flex align-items-center gap-2 text-truncate">
                 <MessageSquare size={16} />
@@ -102,61 +141,49 @@ export default function Chatbot() {
       </div>
 
       {/* Main Chat Area */}
-      <div className="chat-main flex-grow-1 d-flex flex-column bg-white">
-        <div className="chat-conversation-header d-flex align-items-center">
-          <Button variant="link" className="chat-menu-button d-md-none p-0 me-3" onClick={() => setSidebarOpen(!sidebarOpen)} aria-label="Toggle chat history">
-            <Menu size={24} />
-          </Button>
-          <div>
-            <h5 className="mb-0 fw-bold">{activeTitle || 'CareerMate Assistant'}</h5>
-            <small>Your personal career workspace assistant</small>
-          </div>
+      <div className="flex-grow-1 d-flex flex-column bg-white" style={{ width: '100%' }}>
+        <div className="p-3 border-bottom d-flex align-items-center gap-2" style={{ backgroundColor: '#f8f9fa' }}>
+          {isMobile && (
+            <Button variant="light" className="p-2 rounded-circle" onClick={() => setSidebarOpen(true)}>
+              <Menu size={22} />
+            </Button>
+          )}
+          <h5 className="mb-0 fw-bold">AI Career Assistant</h5>
         </div>
 
         {!activeSession ? (
-          <div className="chat-empty-state flex-grow-1 d-flex flex-column align-items-center justify-content-center text-muted p-4 text-center">
-            <span className="chat-welcome-icon"><Bot size={30} /></span>
+          <div className="flex-grow-1 d-flex flex-column align-items-center justify-content-center text-muted p-4 text-center">
+            <Bot size={64} className="text-primary mb-3" />
             <h3 className="fw-bold text-dark">How can I help you today?</h3>
-            <p>Ask me about your resume, career goals, or interview preparation.</p>
-
-            <div className="chat-suggestions d-flex flex-wrap gap-2 justify-content-center mt-3">
-              <button className="chat-suggestion" onClick={() => handleSuggestedQuestion("Analyze my last interview performance")}>
-                Analyze my last interview
-              </button>
-              <button className="chat-suggestion" onClick={() => handleSuggestedQuestion("How can I improve my communication skills?")}>
-                Improve communication skills
-              </button>
-              <button className="chat-suggestion" onClick={() => handleSuggestedQuestion("Give me 10 questions for a React Developer interview")}>
-                React Interview Questions
-              </button>
-              <button className="chat-suggestion" onClick={() => handleSuggestedQuestion("माझ्या Mock Interview मध्ये माझ्या चुका कोणत्या होत्या?")}>
-                माझ्या इंटरव्ह्यूमधल्या चुका
-              </button>
-            </div>
+            <p>Ask me anything about careers, interviews, or coding.</p>
+            <Button variant="primary" onClick={handleNewChat}>Start a New Chat</Button>
           </div>
         ) : (
           <>
-            <div className="chat-messages flex-grow-1 overflow-auto p-4">
+            <div className="flex-grow-1 overflow-auto p-3 p-md-4" style={{ maxHeight: '100%' }}>
               {messages.map((msg, idx) => (
-                <div key={idx} className={`chat-message d-flex mb-3 ${msg.sender === 'user' ? 'justify-content-end' : 'justify-content-start'}`}>
+                <div key={idx} className={`d-flex mb-3 ${msg.sender === 'user' ? 'justify-content-end' : 'justify-content-start'}`}>
                   {msg.sender === 'ai' && (
-                    <div className="chat-avatar assistant d-flex align-items-center justify-content-center me-2">
+                    <div className="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2 flex-shrink-0" style={{ width: '32px', height: '32px' }}>
                       <Bot size={18}/>
                     </div>
                   )}
 
-                  <div className={`chat-bubble ${msg.sender === 'user' ? 'user' : 'assistant'}`}>
+                  <div
+                    className={`p-3 rounded-3 ${msg.sender === 'user' ? 'bg-primary text-white' : 'bg-light text-dark'}`}
+                    style={{ maxWidth: '90%', fontSize: '15px', wordBreak: 'break-word' }} // रुंदी वाढवली
+                  >
                     {msg.sender === 'ai' ? (
                       <div className="markdown-content">
                         <ReactMarkdown>{msg.message}</ReactMarkdown>
                       </div>
                     ) : (
-                      <div>{msg.message}</div>
+                      <div style={{ whiteSpace: 'pre-wrap' }}>{msg.message}</div>
                     )}
                   </div>
 
                   {msg.sender === 'user' && (
-                    <div className="chat-avatar user d-flex align-items-center justify-content-center ms-2">
+                    <div className="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center ms-2 flex-shrink-0" style={{ width: '32px', height: '32px' }}>
                       <User size={18}/>
                     </div>
                   )}
@@ -164,23 +191,24 @@ export default function Chatbot() {
               ))}
               {loading && (
                 <div className="d-flex mb-3 justify-content-start align-items-center gap-2">
-                  <div className="chat-avatar assistant d-flex align-items-center justify-content-center"><Bot size={18}/></div>
-                  <div className="chat-bubble assistant"><Spinner animation="grow" size="sm" /> Thinking...</div>
+                  <div className="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style={{ width: '32px', height: '32px' }}><Bot size={18}/></div>
+                  <div className="bg-light p-3 rounded-3"><Spinner animation="grow" size="sm" /> Thinking...</div>
                 </div>
               )}
               <div ref={messagesEndRef} />
             </div>
 
-            <div className="chat-compose p-3 border-top bg-white">
+            <div className="p-3 border-top bg-white">
               <Form onSubmit={handleSend} className="d-flex gap-2">
                 <Form.Control
                   type="text"
-                  placeholder="Type your career question here..."
+                  placeholder="Ask about careers, interviews..."
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   disabled={loading}
+                  style={{ borderRadius: '20px', padding: '12px 20px' }}
                 />
-                <Button id="send-btn" type="submit" variant="primary" className="chat-send-button d-flex align-items-center justify-content-center" disabled={loading || !input.trim()}>
+                <Button id="send-btn" type="submit" variant="primary" className="rounded-circle d-flex align-items-center justify-content-center" style={{ width: '45px', height: '45px', flexShrink: 0 }} disabled={loading || !input.trim()}>
                   <Send size={20} />
                 </Button>
               </Form>

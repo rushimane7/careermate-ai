@@ -2892,3 +2892,129 @@ a { text-decoration: none; }
   font-family: monospace;
   font-size: 0.9em;
 }
+/* ============================================================
+   AI Chatbot - Mobile Responsive Fixes (Add at the end)
+   ============================================================ */
+
+/* मोबाईलवर चॅट पेजची उंची ॲडजस्ट करा */
+@media (max-width: 767px) {
+  .career-chat-page {
+    height: calc(100vh - 90px) !important;
+    min-height: 450px;
+    position: relative;
+  }
+
+  /* साईडबार मोबाईलवर स्लाईड-इन होण्यासाठी */
+  .career-chat-page .chat-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1050;
+    background: #fff;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.15);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    width: 260px !important;
+    min-width: 260px !important;
+  }
+
+  .career-chat-page .chat-sidebar.open {
+    transform: translateX(0);
+  }
+
+  /* मोबाईलवर बॅकग्राउंड ओव्हरले */
+  .career-chat-page .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1040;
+  }
+
+  /* चॅट बबल्सची रुंदी वाढवा */
+  .career-chat-page .chat-bubble {
+    max-width: 92% !important;
+    padding: 10px 14px !important;
+    font-size: 13px !important;
+  }
+
+  /* मेसेजेसचे पॅडिंग कमी करा */
+  .career-chat-page .chat-messages {
+    padding: 12px !important;
+  }
+
+  /* इनपुट बारची उंची वाढवा */
+  .career-chat-page .chat-compose {
+    padding: 10px !important;
+  }
+
+  /* हेडरचा आकार कमी करा */
+  .career-chat-page .chat-conversation-header {
+    padding: 10px 14px !important;
+  }
+}
+
+/* Markdown Content in Chatbot */
+.career-chat-page .markdown-content {
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.career-chat-page .markdown-content h1,
+.career-chat-page .markdown-content h2,
+.career-chat-page .markdown-content h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 0.8rem;
+  margin-bottom: 0.4rem;
+  color: #5a52ad;
+}
+
+.career-chat-page .markdown-content p {
+  margin-bottom: 0.6rem;
+}
+
+.career-chat-page .markdown-content ul,
+.career-chat-page .markdown-content ol {
+  padding-left: 1.25rem;
+  margin-bottom: 0.6rem;
+}
+
+.career-chat-page .markdown-content li {
+  margin-bottom: 0.25rem;
+}
+
+.career-chat-page .markdown-content strong {
+  font-weight: 700;
+  color: #30304d;
+}
+
+.career-chat-page .markdown-content code {
+  background: #f1f5f9;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+.career-chat-page .markdown-content pre {
+  background: #f1f5f9;
+  padding: 10px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+/* Fix for scroll & overflow */
+.career-chat-page .chat-main {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.career-chat-page .chat-messages {
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.career-chat-page .chat-compose {
+  flex-shrink: 0;
+}
