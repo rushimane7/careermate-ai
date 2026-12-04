@@ -11,7 +11,8 @@ import SkillGap from './pages/SkillGap';
 import Interview from './pages/Interview';
 import Chatbot from './pages/Chatbot';
 import CodingAssessment from './pages/CodingAssessment';
-import AptitudeTest from './pages/AptitudeTest'; // ✅ नवीन इम्पोर्ट
+import AptitudeTest from './pages/AptitudeTest';
+import Profile from './pages/Profile'; // ✅ नवीन इम्पोर्ट
 import DashboardLayout from './layouts/DashboardLayout';
 
 const ProtectedRoute = ({ children }) => {
@@ -44,7 +45,8 @@ function App() {
             <Route path="interview" element={<Interview />} />
             <Route path="chatbot" element={<Chatbot />} />
             <Route path="coding" element={<CodingAssessment />} />
-            <Route path="aptitude" element={<AptitudeTest />} /> {/* ✅ नवीन राऊट */}
+            <Route path="aptitude" element={<AptitudeTest />} />
+            <Route path="profile" element={<Profile />} /> {/* ✅ नवीन राऊट */}
           </Route>
         </Routes>
       </Router>

@@ -99,6 +99,34 @@ export default function Chatbot() {
   return (
     <div className="d-flex career-chat-page" style={{ height: 'calc(100vh - 70px)', background: '#fff', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', position: 'relative' }}>
 
+      {/* Global style to fix Markdown spacing */}
+      <style>{`
+        .markdown-content p { margin-bottom: 8px; }
+        .markdown-content p:last-child { margin-bottom: 0; }
+        .markdown-content ul, .markdown-content ol { margin-bottom: 8px; padding-left: 20px; }
+        .markdown-content li { margin-bottom: 4px; }
+        .markdown-content h1, .markdown-content h2, .markdown-content h3 {
+          font-size: 16px;
+          margin-top: 12px;
+          margin-bottom: 6px;
+          font-weight: 600;
+        }
+        .markdown-content h1:first-child, .markdown-content h2:first-child, .markdown-content h3:first-child { margin-top: 0; }
+        .chat-bubble {
+          max-width: 80%;
+          padding: 10px 14px;
+          border-radius: 12px;
+          font-size: 13px;
+          line-height: 1.5;
+          word-wrap: break-word;
+        }
+        .chat-bubble.user { background: #5a52ad; color: #fff; border-bottom-right-radius: 4px; }
+        .chat-bubble.assistant { background: #fff; border: 1px solid #e9ecef; color: #252744; border-bottom-left-radius: 4px; }
+        .chat-avatar { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; }
+        .chat-avatar.assistant { background: #e8e6f7; color: #5a52ad; }
+        .chat-avatar.user { background: #e9ecef; color: #495057; }
+      `}</style>
+
       {isMobile && sidebarOpen && (
         <div
           onClick={() => setSidebarOpen(false)}

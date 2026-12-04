@@ -1,9 +1,11 @@
 import { useContext } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../../context/AuthContext';
 import { Bell, Search, Menu } from 'lucide-react';
 
 export default function Topbar({ toggleSidebar }) {
   const { user } = useContext(AuthContext);
+  const navigate = useNavigate();
 
   return (
     <div className="dashboard-topbar bg-white border-bottom px-4 py-3 d-flex justify-content-between align-items-center" style={{ height: '70px', position: 'sticky', top: 0, zIndex: 999 }}>
@@ -19,7 +21,11 @@ export default function Topbar({ toggleSidebar }) {
 
       <div className="d-flex align-items-center gap-4">
         <Bell size={20} className="text-muted" style={{ cursor: 'pointer' }} />
-        <div className="d-flex align-items-center gap-2">
+        <div
+          className="d-flex align-items-center gap-2"
+          style={{ cursor: 'pointer' }}
+          onClick={() => navigate('/profile')}
+        >
           <div className="bg-primary text-white rounded-circle d-flex justify-content-center align-items-center" style={{ width: '40px', height: '40px', fontWeight: 'bold' }}>
             {user?.name?.charAt(0).toUpperCase()}
           </div>
