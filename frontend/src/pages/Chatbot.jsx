@@ -10,11 +10,10 @@ export default function Chatbot() {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(false); // मोबाईलवर सुरुवातीला बंद
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
   const messagesEndRef = useRef(null);
 
-  // स्क्रीन साईझ बदलल्यावर साईडबार ॲडजस्ट करा
   useEffect(() => {
     const handleResize = () => {
       const mobile = window.innerWidth <= 768;
@@ -42,7 +41,7 @@ export default function Chatbot() {
       setSessions([data, ...sessions]);
       setActiveSession(data.session_id);
       setMessages([]);
-      if (isMobile) setSidebarOpen(false); // मोबाईलवर नवीन चॅट केल्यावर साईडबार बंद करा
+      if (isMobile) setSidebarOpen(false);
     } catch (err) { alert('Failed to create chat'); }
   };
 
@@ -51,7 +50,7 @@ export default function Chatbot() {
     try {
       const msgs = await getMessages(id);
       setMessages(msgs);
-      if (isMobile) setSidebarOpen(false); // सेशन निवडल्यावर साईडबार बंद करा
+      if (isMobile) setSidebarOpen(false);
     } catch (err) { console.error(err); }
   };
 
@@ -82,15 +81,9 @@ export default function Chatbot() {
     } finally { setLoading(false); }
   };
 
-  const handleSuggestedQuestion = (question) => {
-    setInput(question);
-    setTimeout(() => document.getElementById('send-btn')?.click(), 100);
-  };
-
   return (
-    <div className="d-flex" style={{ height: 'calc(100vh - 80px)', background: '#fff', borderRadius: '15px', overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', position: 'relative' }}>
+    <div className="d-flex" style={{ height: 'calc(100vh - 70px)', background: '#fff', borderRadius: '15px', overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', position: 'relative' }}>
 
-      {/* मोबाईलवर साईडबार ओव्हरले */}
       {isMobile && sidebarOpen && (
         <div
           onClick={() => setSidebarOpen(false)}
@@ -98,7 +91,7 @@ export default function Chatbot() {
         />
       )}
 
-      {/* Sidebar */}
+      {/* Sidebar - रंग आणि स्टाईल जशी आहे तशीच */}
       <div
         className={`bg-light border-end d-flex flex-column ${sidebarOpen ? 'd-flex' : 'd-none'}`}
         style={{
@@ -160,7 +153,8 @@ export default function Chatbot() {
           </div>
         ) : (
           <>
-            <div className="flex-grow-1 overflow-auto p-3 p-md-4" style={{ maxHeight: '100%' }}>
+            {/* Messages Area - खाली स्क्रोल होण्यासाठी flex-grow-1 आणि overflow-auto */}
+            <div className="flex-grow-1 overflow-auto p-3 p-md-4" style={{ maxHeight: 'calc(100vh - 200px)', paddingBottom: '80px' }}>
               {messages.map((msg, idx) => (
                 <div key={idx} className={`d-flex mb-3 ${msg.sender === 'user' ? 'justify-content-end' : 'justify-content-start'}`}>
                   {msg.sender === 'ai' && (
@@ -171,7 +165,7 @@ export default function Chatbot() {
 
                   <div
                     className={`p-3 rounded-3 ${msg.sender === 'user' ? 'bg-primary text-white' : 'bg-light text-dark'}`}
-                    style={{ maxWidth: '90%', fontSize: '15px', wordBreak: 'break-word' }} // रुंदी वाढवली
+                    style={{ maxWidth: '90%', fontSize: '15px', wordBreak: 'break-word' }}
                   >
                     {msg.sender === 'ai' ? (
                       <div className="markdown-content">
@@ -198,7 +192,8 @@ export default function Chatbot() {
               <div ref={messagesEndRef} />
             </div>
 
-            <div className="p-3 border-top bg-white">
+            {/* Input Area - नेहमी खाली राहण्यासाठी flex-shrink-0 */}
+            <div className="p-3 border-top bg-white" style={{ flexShrink: 0 }}>
               <Form onSubmit={handleSend} className="d-flex gap-2">
                 <Form.Control
                   type="text"

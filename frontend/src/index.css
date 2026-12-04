@@ -3018,3 +3018,69 @@ a { text-decoration: none; }
 .career-chat-page .chat-compose {
   flex-shrink: 0;
 }
+/* Chatbot रंग आणि स्क्रोल फिक्स */
+.career-chat-page .bg-primary,
+.career-chat-page .btn-primary {
+  background-color: #087d77 !important;
+  border-color: #087d77 !important;
+}
+
+.career-chat-page .text-primary {
+  color: #087d77 !important;
+}
+
+.career-chat-page .btn-outline-primary {
+  color: #087d77 !important;
+  border-color: #087d77 !important;
+}
+
+.career-chat-page .btn-outline-primary:hover {
+  background-color: #087d77 !important;
+  border-color: #087d77 !important;
+  color: #fff !important;
+}
+
+/* साईडबारमधील ॲक्टिव्ह चॅटचा रंग */
+.career-chat-page .chat-sidebar .bg-primary {
+  background-color: #087d77 !important;
+  color: #fff !important;
+}
+
+/* युजर मेसेजचा रंग */
+.career-chat-page .chat-bubble.user {
+  background-color: #087d77 !important;
+  border-color: #087d77 !important;
+}
+
+/* AI मेसेजचा रंग */
+.career-chat-page .chat-bubble.assistant {
+  background-color: #fff !important;
+  border-color: #e7e8ef !important;
+}
+
+/* इनपुट बार स्क्रीनच्या खाली कट होऊ नये म्हणून */
+.career-chat-page .chat-compose {
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+  z-index: 10;
+}
+
+.career-chat-page .chat-messages {
+  padding-bottom: 80px !important;
+}
+
+/* मोबाईलवर इनपुट बारची उंची कमी करा */
+@media (max-width: 767px) {
+  .career-chat-page .chat-compose {
+    padding: 8px !important;
+  }
+  .career-chat-page .chat-compose .form-control {
+    min-height: 40px;
+    font-size: 13px;
+  }
+  .career-chat-page .chat-send-button {
+    width: 40px;
+    height: 40px;
+  }
+}
